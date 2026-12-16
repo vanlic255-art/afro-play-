@@ -18,7 +18,7 @@
     section{display:none}section.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.4;transform:translateY(4px)}} 
     .chips{display:flex;gap:8px;overflow:auto;padding:8px 0;scrollbar-width:none}.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer}.chip.active{border:0;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:700}
     .hero{min-height:220px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(135deg,#b42d5d,#ff7a18);box-shadow:0 12px 35px #0002}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em}.hero h1{margin:5px 0;font-size:31px}.hero p{margin:0 0 14px}.primary,.secondary{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-    h2{font-size:18px;margin:24px 0 11px}.row{display:flex;gap:12px;overflow:auto;padding-bottom:8px;scrollbar-width:none}.card{flex:none;width:150px;color:var(--ink);text-decoration:none}.cover{height:150px;border-radius:15px;position:relative;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:44px;font-weight:900;text-shadow:0 2px 12px #0006}.card.movie .cover{height:210px}.cover small{position:absolute;top:9px;right:9px;padding:4px 7px;border-radius:999px;background:#0008;font-size:9px}.heart{position:absolute;z-index:2;top:8px;left:8px;border:0;width:32px;height:32px;border-radius:50%;background:#0009;color:#fff;cursor:pointer}.card-title{display:block;margin-top:7px;font-weight:800;font-size:14px}.card-meta{display:block;color:var(--muted);font-size:12px}
+    h2{font-size:18px;margin:24px 0 11px}.row{display:flex;gap:12px;overflow:auto;padding-bottom:8px;scrollbar-width:none}.card{flex:none;width:150px;color:var(--ink);text-decoration:none;cursor:pointer}.cover{height:150px;border-radius:15px;position:relative;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:44px;font-weight:900;text-shadow:0 2px 12px #0006}.card.movie .cover{height:210px}.cover small{position:absolute;top:9px;right:9px;padding:4px 7px;border-radius:999px;background:#0008;font-size:9px}.heart{position:absolute;z-index:2;top:8px;left:8px;border:0;width:32px;height:32px;border-radius:50%;background:#0009;color:#fff;cursor:pointer}.card-title{display:block;margin-top:7px;font-weight:800;font-size:14px}.card-meta{display:block;color:var(--muted);font-size:12px}
     input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:12px 14px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.grid .card{width:auto}.grid .cover{width:100%}.muted{color:var(--muted);font-size:13px}.box{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:10px}
     nav{position:fixed;z-index:10;left:0;right:0;bottom:0;height:74px;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center}.navitem{flex:1;height:58px;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;cursor:pointer}.navitem span{font-size:22px}.navitem.active{color:var(--accent);font-weight:800}.navitem.upload span{width:44px;height:38px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:25px;line-height:36px}
     .settings-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.settings-row b{font-size:15px}.toast{position:fixed;z-index:20;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
@@ -95,14 +95,16 @@
       ['Yeelen','Filamu','Mali','Klasiki','https://www.youtube.com/results?search_query=Yeelen+movie'],
       ['The Milkmaid','Filamu','Nigeria','Drama','https://www.youtube.com/results?search_query=The+Milkmaid+movie']
     ];
-    let works=[...data], typeFilter='', searchFilter='', countryFilter='';
-    const $=id=>document.getElementById(id);
     const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+    const uploaded=store.get('afro-uploads',[]);
+    let works=[...uploaded,...data], typeFilter='', searchFilter='', countryFilter='';
+    const $=id=>document.getElementById(id);
     let favorites=store.get('afro-favorites',[]);
     function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
     function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
     function card(d){const key=d[0]+'|'+d[1],movie=d[1]==='Filamu',liked=favorites.includes(key),h=hue(d[0]);
-      return `<a class="card ${movie?'movie':''}" href="${esc(d[4])}" target="_blank" rel="noopener" data-key="${esc(key)}"><div class="cover" style="background:linear-gradient(135deg,hsl(${h},70%,48%),hsl(${h+55},65%,22%))"><button class="heart" data-key="${esc(key)}" aria-label="Mpendwa">${liked?'♥':'♡'}</button><small>${movie?'FILAMU':'MUZIKI'}</small>${esc(d[0][0])}</div><span class="card-title">${esc(d[0])}</span><span class="card-meta">${esc(d[2])} · ${esc(d[3])}</span></a>`}
+      const meta=d[5]?`${esc(d[5])} · ${esc(d[2])} · ${esc(d[3])}`:`${esc(d[2])} · ${esc(d[3])}`;
+      return `<article class="card ${movie?'movie':''}" data-key="${esc(key)}" role="button" tabindex="0"><div class="cover" style="background:linear-gradient(135deg,hsl(${h},70%,48%),hsl(${h+55},65%,22%))"><button class="heart" data-key="${esc(key)}" aria-label="Mpendwa">${liked?'♥':'♡'}</button><small>${movie?'FILAMU':'MUZIKI'}</small>${esc(d[0][0])}</div><span class="card-title">${esc(d[0])}</span><span class="card-meta">${meta}</span></article>`}
     function renderRows(){$('featured').innerHTML=works.slice(0,7).map(card).join('');$('music').innerHTML=works.filter(d=>d[1]==='Muziki').map(card).join('');$('movies').innerHTML=works.filter(d=>d[1]==='Filamu').map(card).join('')}
     function renderResults(){const q=searchFilter.toLowerCase();const found=works.filter(d=>(!typeFilter||d[1]===typeFilter)&&(!countryFilter||d[2]===countryFilter)&&(!q||(d[0]+' '+d[2]+' '+d[3]).toLowerCase().includes(q)));$('results').innerHTML=found.length?found.map(card).join(''):'<p class="muted">Hakuna matokeo.</p>'}
     function countryOptions(){const countries=[...new Set(works.map(d=>d[2]))].sort();$('country').innerHTML='<option value="">Nchi zote</option>'+countries.map(c=>`<option>${esc(c)}</option>`).join('')}
@@ -125,17 +127,34 @@
         toast(i>=0?'Imeondolewa':'Imehifadhiwa kwenye Maktaba');
         return;
       }
-      const a=e.target.closest('a.card');
-      if(a){
+      const card=e.target.closest('article.card');
+      if(card)openPlayer(card.dataset.key);
+    });
+    document.addEventListener('keydown',e=>{
+      if((e.key==='Enter'||e.key===' ')&&e.target.closest('article.card')){
         e.preventDefault();
-        openPlayer(a.dataset.key);
+        openPlayer(e.target.closest('article.card').dataset.key);
       }
     });
     function openPlayer(key){const d=works.find(x=>x[0]+'|'+x[1]===key);if(!d)return;$('playerTitle').textContent=d[0];$('playerBody').innerHTML='';$('openOriginal').href=d[4];const yt=d[4].match(/(?:youtu\.be\/|v=)([\w-]{11})/);if(yt){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.src='https://www.youtube-nocookie.com/embed/'+yt[1];$('playerBody').append(f)}else{$('playerBody').innerHTML='<div class="box"><b>'+esc(d[0])+'</b><p class="muted">'+esc(d[2])+' · '+esc(d[3])+'</p></div>'}$('player').showModal()}
     $('closePlayer').onclick=()=>{$('player').close();$('playerBody').innerHTML=''};
     let toastTimer;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
     const theme=store.get('afro-theme','light');document.documentElement.dataset.theme=theme;$('theme').value=theme;$('theme').onchange=e=>{document.documentElement.dataset.theme=e.target.value;store.set('afro-theme',e.target.value)};
-    $('uploadForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),d=[f.get('title').trim(),f.get('type'),f.get('country').trim()||'Afrika',f.get('genre').trim()||'Kazi mpya',f.get('url').trim()];if(!d[0]||!d[4])return;works.unshift(d);countryOptions();renderRows();renderResults();e.target.reset();toast('Kazi imeongezwa');showTab('home')};
+    $('uploadForm').onsubmit=e=>{
+      e.preventDefault();
+      const f=new FormData(e.target);
+      const d=[f.get('title').trim(),f.get('type'),f.get('country').trim()||'Afrika',f.get('genre').trim()||'Kazi mpya',f.get('url').trim(),f.get('artist').trim()];
+      if(!d[0]||!d[4])return;
+      works.unshift(d);
+      const saved=store.get('afro-uploads',[]);
+      store.set('afro-uploads',[d,...saved.filter(item=>!(item[0]===d[0]&&item[1]===d[1]))]);
+      countryOptions();
+      renderRows();
+      renderResults();
+      e.target.reset();
+      toast('Kazi imeongezwa');
+      showTab('home');
+    };
     $('openChat').onclick=()=>$('chat').showModal();$('closeChat').onclick=()=>$('chat').close();
     $('chatForm').onsubmit=e=>{e.preventDefault();const input=$('chatInput'),q=input.value.trim();if(!q)return;const log=$('chatLog');log.insertAdjacentHTML('beforeend','<div class="bubble user">'+esc(q)+'</div>');input.value='';
       let answer='Jaribu Tylà kwa muziki wa Amapiano, Burna Boy kwa Afrobeats, au Rafiki na Lionheart kwa filamu.';
