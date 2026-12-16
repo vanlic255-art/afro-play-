@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111118">
+  <meta name="description" content="Gundua muziki na filamu za Afrika kwenye AfroPlay.">
+  <title>AfroPlay — Muziki na Filamu za Afrika</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root{--bg:#f4f1eb;--surface:#fff;--ink:#17171c;--muted:#77727e;--line:#e7e1d8;--accent:#ff7a18;--accent2:#ef2d78;--nav:rgba(255,255,255,.94)}
+    :root[data-theme="dark"]{--bg:#0d0d12;--surface:#17171f;--ink:#f7f4ef;--muted:#aaa5b3;--line:#292832;--nav:rgba(13,13,18,.94)}
+    *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;padding-bottom:86px}
+    button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}
+    .shell{max-width:760px;margin:auto;padding:0 16px}.top{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:21px}.brand span{color:var(--accent)}.iconbtn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
+    section{display:none}section.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.4;transform:translateY(4px)}} 
+    .chips{display:flex;gap:8px;overflow:auto;padding:8px 0;scrollbar-width:none}.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer}.chip.active{border:0;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:700}
+    .hero{min-height:220px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(135deg,#b42d5d,#ff7a18);box-shadow:0 12px 35px #0002}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em}.hero h1{margin:5px 0;font-size:31px}.hero p{margin:0 0 14px}.primary,.secondary{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+    h2{font-size:18px;margin:24px 0 11px}.row{display:flex;gap:12px;overflow:auto;padding-bottom:8px;scrollbar-width:none}.card{flex:none;width:150px;color:var(--ink);text-decoration:none}.cover{height:150px;border-radius:15px;position:relative;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:44px;font-weight:900;text-shadow:0 2px 12px #0006}.card.movie .cover{height:210px}.cover small{position:absolute;top:9px;right:9px;padding:4px 7px;border-radius:999px;background:#0008;font-size:9px}.heart{position:absolute;z-index:2;top:8px;left:8px;border:0;width:32px;height:32px;border-radius:50%;background:#0009;color:#fff;cursor:pointer}.card-title{display:block;margin-top:7px;font-weight:800;font-size:14px}.card-meta{display:block;color:var(--muted);font-size:12px}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:12px 14px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.grid .card{width:auto}.grid .cover{width:100%}.muted{color:var(--muted);font-size:13px}.box{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:10px}
+    nav{position:fixed;z-index:10;left:0;right:0;bottom:0;height:74px;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center}.navitem{flex:1;height:58px;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;cursor:pointer}.navitem span{font-size:22px}.navitem.active{color:var(--accent);font-weight:800}.navitem.upload span{width:44px;height:38px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:25px;line-height:36px}
+    .settings-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.settings-row b{font-size:15px}.toast{position:fixed;z-index:20;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    dialog{width:min(680px,calc(100% - 24px));border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:0}dialog::backdrop{background:#0009}.player-head,.chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.player-body{padding:16px}.player-body iframe,.player-body video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.actions{display:flex;gap:8px;padding:14px 16px}.chat{height:min(66vh,520px);display:flex;flex-direction:column}.chatlog{flex:1;padding:14px;overflow:auto}.bubble{max-width:85%;margin:7px 0;padding:10px 13px;border-radius:15px}.bubble.user{margin-left:auto;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}.bubble.bot{background:var(--bg);border:1px solid var(--line)}.chatform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chatform input{margin:0}.chatform button{width:90px}
+    @media(max-width:420px){.shell{padding:0 12px}.hero h1{font-size:27px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top"><div class="brand">🌍 Afro<span>Play</span></div><button class="iconbtn" id="searchBtn" aria-label="Tafuta">⌕</button></header>
+    <section id="home" class="active">
+      <div class="chips" id="filters"><button class="chip active" data-type="">Zote</button><button class="chip" data-type="Muziki">Muziki</button><button class="chip" data-type="Filamu">Filamu</button></div>
+      <div class="hero"><div class="eyebrow">Chagua utamaduni wa Afrika</div><h1>Muziki na filamu za Afrika</h1><p>Wasanii, hadithi na sauti kutoka bara zima.</p><button class="primary" id="exploreBtn">Gundua sasa</button></div>
+      <h2>Mashuhuri</h2><div class="row" id="featured"></div>
+      <h2>Muziki wa Afrika</h2><div class="row" id="music"></div>
+      <h2>Filamu za Afrika</h2><div class="row" id="movies"></div>
+    </section>
+    <section id="discover">
+      <input id="search" type="search" placeholder="Tafuta msanii, wimbo au filamu..." aria-label="Tafuta">
+      <div class="chips" id="discoverFilters"><button class="chip active" data-type="">Zote</button><button class="chip" data-type="Muziki">Muziki</button><button class="chip" data-type="Filamu">Filamu</button></div>
+      <select id="country"><option value="">Nchi zote</option></select>
+      <div class="grid" id="results"></div>
+    </section>
+    <section id="upload">
+      <h2>Pakia kazi yako</h2>
+      <p class="muted">Pakia kazi yako mwenyewe au ambayo una ruhusa. Tumia kiungo cha YouTube, Audiomack, au faili moja kwa moja.</p>
+      <form id="uploadForm">
+        <input name="title" required maxlength="80" placeholder="Jina la kazi">
+        <input name="artist" required maxlength="60" placeholder="Jina la msanii">
+        <select name="type"><option>Muziki</option><option>Filamu</option></select>
+        <input name="country" maxlength="40" placeholder="Nchi">
+        <input name="genre" maxlength="40" placeholder="Aina (mf. Bongo Flava)">
+        <input name="url" type="url" required placeholder="https://kiungo-cha-kazi...">
+        <button class="primary" type="submit">Pakia kazi</button>
+      </form>
+    </section>
+    <section id="library">
+      <h2>Maktaba yangu</h2>
+      <div class="grid" id="libraryGrid"></div>
+    </section>
+    <section id="profile">
+      <h2>Mipangilio</h2>
+      <div class="settings-row"><b>Mandhari</b><select id="theme" style="width:auto;margin:0"><option value="light">Mwanga</option><option value="dark">Giza</option></select></div>
+      <div class="settings-row"><b>AI msaidizi</b><button class="secondary" id="openChat">Fungua</button></div>
+      <div class="box"><b>Kuhusu AfroPlay</b><p class="muted">Jukwaa la kugundua muziki na filamu za Afrika.</p></div>
+    </section>
+  </div>
+  <nav>
+    <button class="navitem active" data-tab="home"><span>⌂</span>Nyumbani</button>
+    <button class="navitem" data-tab="discover"><span>⌕</span>Gundua</button>
+    <button class="navitem upload" data-tab="upload" aria-label="Pakia"><span>+</span></button>
+    <button class="navitem" data-tab="library"><span>♡</span>Maktaba</button>
+    <button class="navitem" data-tab="profile"><span>◉</span>Mimi</button>
+  </nav>
+  <dialog id="player"><div class="player-head"><b id="playerTitle"></b><button class="iconbtn" id="closePlayer">×</button></div><div class="player-body" id="playerBody"></div><div class="actions"><a class="primary" id="openOriginal" target="_blank" rel="noopener" style="text-decoration:none">Fungua kiungo</a></div></dialog>
+  <dialog id="chat"><div class="chat"><div class="chat-head"><b>Msaidizi wa AfroPlay</b><button class="iconbtn" id="closeChat">×</button></div><div class="chatlog" id="chatLog"><div class="bubble bot">Habari! Ninaweza kukusaidia kugundua muziki na filamu za Afrika.</div></div><form class="chatform" id="chatForm"><input id="chatInput" required maxlength="300" placeholder="Uliza..."><button class="primary">Tuma</button></form></div></dialog>
+  <div class="toast" id="toast"></div>
+  <script>
+    const data=[
+      ['Diamond Platnumz','Muziki','Tanzania','Bongo Flava','https://www.youtube.com/results?search_query=Diamond+Platnumz'],
+      ['Zuchu','Muziki','Tanzania','Bongo Flava','https://www.youtube.com/results?search_query=Zuchu'],
+      ['Burna Boy','Muziki','Nigeria','Afrobeats','https://www.youtube.com/results?search_query=Burna+Boy'],
+      ['Wizkid','Muziki','Nigeria','Afrobeats','https://www.youtube.com/results?search_query=Wizkid'],
+      ['Tyla','Muziki','Afrika Kusini','Amapiano','https://www.youtube.com/results?search_query=Tyla'],
+      ['Black Coffee','Muziki','Afrika Kusini','Afro-house','https://www.youtube.com/results?search_query=Black+Coffee'],
+      ['Youssou N’Dour','Muziki','Senegal','Mbalax','https://www.youtube.com/results?search_query=Youssou+N+Dour'],
+      ['Sauti Sol','Muziki','Kenya','Afro-pop','https://www.youtube.com/results?search_query=Sauti+Sol'],
+      ['Rafiki','Filamu','Kenya','Drama','https://www.youtube.com/results?search_query=Rafiki+African+movie'],
+      ['Lionheart','Filamu','Nigeria','Drama','https://www.youtube.com/results?search_query=Lionheart+movie'],
+      ['Atlantics','Filamu','Senegal','Drama','https://www.youtube.com/results?search_query=Atlantics+movie'],
+      ['The Battle of Algiers','Filamu','Algeria','Historia','https://www.youtube.com/results?search_query=The+Battle+of+Algiers'],
+      ['Tsotsi','Filamu','Afrika Kusini','Drama','https://www.youtube.com/results?search_query=Tsotsi+movie'],
+      ['Adam','Filamu','Morocco','Drama','https://www.youtube.com/results?search_query=Adam+Moroccan+movie'],
+      ['Yeelen','Filamu','Mali','Klasiki','https://www.youtube.com/results?search_query=Yeelen+movie'],
+      ['The Milkmaid','Filamu','Nigeria','Drama','https://www.youtube.com/results?search_query=The+Milkmaid+movie']
+    ];
+    let works=[...data], typeFilter='', searchFilter='', countryFilter='';
+    const $=id=>document.getElementById(id);
+    const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+    let favorites=store.get('afro-favorites',[]);
+    function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
+    function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+    function card(d){const key=d[0]+'|'+d[1],movie=d[1]==='Filamu',liked=favorites.includes(key),h=hue(d[0]);
+      return `<a class="card ${movie?'movie':''}" href="${esc(d[4])}" target="_blank" rel="noopener" data-key="${esc(key)}"><div class="cover" style="background:linear-gradient(135deg,hsl(${h},70%,48%),hsl(${h+55},65%,22%))"><button class="heart" data-key="${esc(key)}" aria-label="Mpendwa">${liked?'♥':'♡'}</button><small>${movie?'FILAMU':'MUZIKI'}</small>${esc(d[0][0])}</div><span class="card-title">${esc(d[0])}</span><span class="card-meta">${esc(d[2])} · ${esc(d[3])}</span></a>`}
+    function renderRows(){$('featured').innerHTML=works.slice(0,7).map(card).join('');$('music').innerHTML=works.filter(d=>d[1]==='Muziki').map(card).join('');$('movies').innerHTML=works.filter(d=>d[1]==='Filamu').map(card).join('')}
+    function renderResults(){const q=searchFilter.toLowerCase();const found=works.filter(d=>(!typeFilter||d[1]===typeFilter)&&(!countryFilter||d[2]===countryFilter)&&(!q||(d[0]+' '+d[2]+' '+d[3]).toLowerCase().includes(q)));$('results').innerHTML=found.length?found.map(card).join(''):'<p class="muted">Hakuna matokeo.</p>'}
+    function countryOptions(){const countries=[...new Set(works.map(d=>d[2]))].sort();$('country').innerHTML='<option value="">Nchi zote</option>'+countries.map(c=>`<option>${esc(c)}</option>`).join('')}
+    function renderLibrary(){const found=works.filter(d=>favorites.includes(d[0]+'|'+d[1]));$('libraryGrid').innerHTML=found.length?found.map(card).join(''):'<p class="muted">Bado hujahifadhi kazi yoyote.</p>'}
+    function showTab(tab){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='discover')setTimeout(()=>{$('search').focus()},50);if(tab==='library')renderLibrary();scrollTo({top:0,behavior:'smooth'})}
+    document.querySelectorAll('.navitem').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+    $('searchBtn').onclick=()=>showTab('discover');$('exploreBtn').onclick=()=>showTab('discover');
+    function chipSetup(id,callback){$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$(id).querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));callback(b.dataset.type)})}
+    chipSetup('filters',v=>{typeFilter=v;showTab('discover');renderResults()});chipSetup('discoverFilters',v=>{typeFilter=v;renderResults()});
+    $('search').oninput=e=>{searchFilter=e.target.value;renderResults()};$('country').onchange=e=>{countryFilter=e.target.value;renderResults()};
+    document.addEventListener('click',e=>{const h=e.target.closest('.heart');if(h){e.preventDefault();e.stopPropagation();const k=h.dataset.key,i=favorites.indexOf(k);i>=0?favorites.splice(i,1):favorites.push(k);store.set('afro-favorites',favorites);renderRows();renderResults();renderLibrary();toast(i>=0?'Imeondolewa':'Imehifadhiwa kwenye Maktaba');return}const a=e.target.closest('a.card');if(a&&e.target===e.target.closest('a.card')){e.prevent?e.preventDefault():null;e.preventDefault();openPlayer(a.dataset.key)}});
+    function openPlayer(key){const d=works.find(x=>x[0]+'|'+x[1]===key);if(!d)return;$('playerTitle').textContent=d[0];$('playerBody').innerHTML='';$('openOriginal').href=d[4];const yt=d[4].match(/(?:youtu\.be\/|v=)([\w-]{11})/);if(yt){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.src='https://www.youtube-nocookie.com/embed/'+yt[1];$('playerBody').append(f)}else{$('playerBody').innerHTML='<div class="box"><b>'+esc(d[0])+'</b><p class="muted">'+esc(d[2])+' · '+esc(d[3])+'</p></div>'}$('player').showModal()}
+    $('closePlayer').onclick=()=>{$('player').close();$('playerBody').innerHTML=''};
+    let toastTimer;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
+    const theme=store.get('afro-theme','light');document.documentElement.dataset.theme=theme;$('theme').value=theme;$('theme').onchange=e=>{document.documentElement.dataset.theme=e.target.value;store.set('afro-theme',e.target.value)};
+    $('uploadForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),d=[f.get('title').trim(),f.get('type'),f.get('country').trim()||'Afrika',f.get('genre').trim()||'Kazi mpya',f.get('url').trim()];if(!d[0]||!d[4])return;works.unshift(d);countryOptions();renderRows();renderResults();e.target.reset();toast('Kazi imeongezwa');showTab('home')};
+    $('openChat').onclick=()=>$('chat').showModal();$('closeChat').onclick=()=>$('chat').close();
+    $('chatForm').onsubmit=e=>{e.preventDefault();const input=$('chatInput'),q=input.value.trim();if(!q)return;const log=$('chatLog');log.insertAdjacentHTML('beforeend','<div class="bubble user">'+esc(q)+'</div>');input.value='';
+      let answer='Jaribu Tylà kwa muziki wa Amapiano, Burna Boy kwa Afrobeats, au Rafiki na Lionheart kwa filamu.';
+      const text=q.toLowerCase();if(text.includes('bongo')||text.includes('tanzania'))answer='Npendekeze Diamond Platnumz au Zuchu kutoka Tanzania.';
+      else if(text.includes('filamu')||text.includes('movie'))answer='Rafiki (Kenya), Lionheart (Nigeria), na Atlantics (Senegal) ni chaguo nzuri.';
+      else if(text.includes('faraga')||text.includes('refaid'))answer='AfroPlay hufikia kumbukumbu za mapendeleo yaliyohifadhiwa kwenye kifaa chako pekee.';
+      log.insertAdjacentHTML('beforeend','<div class="bubble bot">'+esc(answer)+'</div>');log.scrollTop=log.scrollHeight};
+    if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+    countryOptions();renderRows();renderResults();renderLibrary();
+  </script>
+</body>
+</html>
