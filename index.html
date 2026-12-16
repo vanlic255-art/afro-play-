@@ -113,7 +113,24 @@
     function chipSetup(id,callback){$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$(id).querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));callback(b.dataset.type)})}
     chipSetup('filters',v=>{typeFilter=v;showTab('discover');renderResults()});chipSetup('discoverFilters',v=>{typeFilter=v;renderResults()});
     $('search').oninput=e=>{searchFilter=e.target.value;renderResults()};$('country').onchange=e=>{countryFilter=e.target.value;renderResults()};
-    document.addEventListener('click',e=>{const h=e.target.closest('.heart');if(h){e.preventDefault();e.stopPropagation();const k=h.dataset.key,i=favorites.indexOf(k);i>=0?favorites.splice(i,1):favorites.push(k);store.set('afro-favorites',favorites);renderRows();renderResults();renderLibrary();toast(i>=0?'Imeondolewa':'Imehifadhiwa kwenye Maktaba');return}const a=e.target.closest('a.card');if(a&&e.target===e.target.closest('a.card')){e.prevent?e.preventDefault():null;e.preventDefault();openPlayer(a.dataset.key)}});
+    document.addEventListener('click',e=>{
+      const h=e.target.closest('.heart');
+      if(h){
+        e.preventDefault();
+        e.stopPropagation();
+        const k=h.dataset.key,i=favorites.indexOf(k);
+        i>=0?favorites.splice(i,1):favorites.push(k);
+        store.set('afro-favorites',favorites);
+        renderRows();renderResults();renderLibrary();
+        toast(i>=0?'Imeondolewa':'Imehifadhiwa kwenye Maktaba');
+        return;
+      }
+      const a=e.target.closest('a.card');
+      if(a){
+        e.preventDefault();
+        openPlayer(a.dataset.key);
+      }
+    });
     function openPlayer(key){const d=works.find(x=>x[0]+'|'+x[1]===key);if(!d)return;$('playerTitle').textContent=d[0];$('playerBody').innerHTML='';$('openOriginal').href=d[4];const yt=d[4].match(/(?:youtu\.be\/|v=)([\w-]{11})/);if(yt){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.src='https://www.youtube-nocookie.com/embed/'+yt[1];$('playerBody').append(f)}else{$('playerBody').innerHTML='<div class="box"><b>'+esc(d[0])+'</b><p class="muted">'+esc(d[2])+' · '+esc(d[3])+'</p></div>'}$('player').showModal()}
     $('closePlayer').onclick=()=>{$('player').close();$('playerBody').innerHTML=''};
     let toastTimer;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
