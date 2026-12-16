@@ -1,16 +1,15 @@
 # AfroPlay
 
-AfroPlay ni PWA ya kugundua muziki na filamu za Afrika.
+AfroPlay ni PWA ya kutafuta na kugundua muziki na filamu za Afrika.
 
-## Kuendesha eneo
+## Kuendesha kwenye kompyuta yako
 
 ```sh
-cd afroplay
 python3 -m http.server 4173
 ```
 
-Fungua `http://localhost:4173`.
+Fungua `http://localhost:4173` kwenye kivinjari.
 
-## Tovuti ya bure
+## Kuchapisha tovuti
 
-Mradi huu umetengwa kwa GitHub Pages. Jukwaa halina gharama ya hosting kwa tovuti ya umma.
+GitHub Pages huchapisha tovuti hii bure kutoka tawi la `main` kupitia GitHub Actions. Workflow yake iko kwenye `.github/workflows/pages.yml`.
