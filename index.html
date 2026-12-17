@@ -62,6 +62,7 @@
     <section id="profile">
       <h2>Mipangilio</h2>
       <div class="settings-row"><b>Mandhari</b><select id="theme" style="width:auto;margin:0"><option value="light">Mwanga</option><option value="dark">Giza</option></select></div>
+      <div class="settings-row"><b>Sakinisha AfroPlay</b><button class="secondary" id="installApp" hidden>Sakinisha</button></div>
       <div class="settings-row"><b>AI msaidizi</b><button class="secondary" id="openChat">Fungua</button></div>
       <div class="box"><b>Kuhusu AfroPlay</b><p class="muted">Jukwaa la kugundua muziki na filamu za Afrika.</p></div>
     </section>
@@ -163,6 +164,27 @@
       else if(text.includes('faraga')||text.includes('refaid'))answer='AfroPlay hufikia kumbukumbu za mapendeleo yaliyohifadhiwa kwenye kifaa chako pekee.';
       log.insertAdjacentHTML('beforeend','<div class="bubble bot">'+esc(answer)+'</div>');log.scrollTop=log.scrollHeight};
     if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+    let installPrompt;
+    window.addEventListener('beforeinstallprompt',e=>{
+      e.preventDefault();
+      installPrompt=e;
+      $('installApp').hidden=false;
+    });
+    $('installApp').onclick=async()=>{
+      if(!installPrompt){
+        toast('Fungua menyu ya Chrome kisha chagua "Install app"');
+        return;
+      }
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt=null;
+      $('installApp').hidden=true;
+    };
+    window.addEventListener('appinstalled',()=>{
+      installPrompt=null;
+      $('installApp').hidden=true;
+      toast('AfroPlay imesakinishwa');
+    });
     countryOptions();renderRows();renderResults();renderLibrary();
   </script>
 </body>
